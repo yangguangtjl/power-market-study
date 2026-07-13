@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>电力市场学习站</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="学习模块">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">电</div>
+          <div>
+            <h1>电力市场学习站</h1>
+            <p>笔记 · 刷题 · 复盘</p>
+          </div>
+        </div>
+
+        <label class="search-box">
+          <span>搜索</span>
+          <input id="searchInput" type="search" placeholder="节点电价、SCED、结算..." />
+        </label>
+
+        <nav id="moduleNav" class="module-nav"></nav>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div class="tabs" role="tablist" aria-label="功能区">
+            <button class="tab active" data-view="notes">笔记</button>
+            <button class="tab" data-view="quiz">刷题</button>
+            <button class="tab" data-view="cards">卡片</button>
+            <button class="tab" data-view="tools">工具</button>
+          </div>
+          <div class="progress-pill">
+            <span id="progressText">学习进度 0%</span>
+            <div class="progress-track"><span id="progressBar"></span></div>
+          </div>
+        </header>
+
+        <section id="overview" class="overview">
+          <div class="energy-visual" aria-label="电力市场流程示意">
+            <div class="flow-node clean">清洁能源</div>
+            <div class="flow-node thermal">火电支撑</div>
+            <div class="flow-line"></div>
+            <div class="flow-node market">中长期 + 现货</div>
+            <div class="flow-line"></div>
+            <div class="flow-node grid">安全约束出清</div>
+            <div class="flow-line"></div>
+            <div class="flow-node user">结算与复盘</div>
+          </div>
+          <div class="metric-strip">
+            <div><strong id="moduleCount">0</strong><span>学习模块</span></div>
+            <div><strong id="questionCount">0</strong><span>练习题</span></div>
+            <div><strong id="masteredCount">0</strong><span>已掌握</span></div>
+            <div><strong id="streakCount">0</strong><span>连续答对</span></div>
+          </div>
+        </section>
+
+        <section id="notesView" class="view active">
+          <article id="noteContent" class="note-content"></article>
+        </section>
+
+        <section id="quizView" class="view">
+          <div class="quiz-layout">
+            <section class="quiz-panel">
+              <div class="panel-head">
+                <div>
+                  <h2>模块刷题</h2>
+                  <p id="quizMeta">选择模块后开始练习</p>
+                </div>
+                <select id="quizMode" aria-label="刷题范围">
+                  <option value="current">当前模块</option>
+                  <option value="all">全部题目</option>
+                  <option value="wrong">错题复练</option>
+                </select>
+              </div>
+              <div id="quizCard" class="quiz-card"></div>
+            </section>
+            <aside class="side-panel">
+              <h3>答题概览</h3>
+              <div id="quizStats" class="quiz-stats"></div>
+              <button id="resetQuiz" class="secondary-button">重置本轮</button>
+            </aside>
+          </div>
+        </section>
+
+        <section id="cardsView" class="view">
+          <div class="card-trainer">
+            <div class="panel-head">
+              <div>
+                <h2>核心概念卡片</h2>
+                <p>点击卡片翻面，用来快速复盘易混点和交易员关注点。</p>
+              </div>
+              <button id="shuffleCards" class="secondary-button">打乱</button>
+            </div>
+            <div id="flashcardGrid" class="flashcard-grid"></div>
+          </div>
+        </section>
+
+        <section id="toolsView" class="view">
+          <div class="tool-grid">
+            <section class="tool-panel">
+              <h2>合约均价</h2>
+              <p>按时段电量和价格加权计算。</p>
+              <div class="input-row">
+                <label>电量 MWh<input id="avgQty" type="text" value="100,200,150" /></label>
+                <label>价格 元/MWh<input id="avgPrice" type="text" value="410,430,390" /></label>
+              </div>
+              <button class="primary-button" id="calcAvg">计算均价</button>
+              <output id="avgResult"></output>
+            </section>
+            <section class="tool-panel">
+              <h2>容量电费</h2>
+              <p>参考笔记中的 165 元/kW·年口径。</p>
+              <div class="input-row">
+                <label>容量 kW<input id="capKw" type="number" value="1000000" /></label>
+                <label>电价 元/kW·年<input id="capPrice" type="number" value="165" /></label>
+              </div>
+              <button class="primary-button" id="calcCap">计算容量电费</button>
+              <output id="capResult"></output>
+            </section>
+            <section class="tool-panel wide">
+              <h2>火电竞价空间</h2>
+              <p>负荷预测 - 省间联络线 - 非市场机组 - 新能源预测。</p>
+              <div class="input-row four">
+                <label>负荷 MW<input id="loadMw" type="number" value="32000" /></label>
+                <label>省间 MW<input id="tieMw" type="number" value="4500" /></label>
+                <label>非市场 MW<input id="nonMarketMw" type="number" value="3000" /></label>
+                <label>新能源 MW<input id="renewMw" type="number" value="8500" /></label>
+              </div>
+              <button class="primary-button" id="calcSpace">计算竞价空间</button>
+              <output id="spaceResult"></output>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

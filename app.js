@@ -284,6 +284,7 @@ function markdownToHtml(markdown) {
   let html = "";
   let inCode = false;
   let code = [];
+  let codeIndent = "";
   let inList = false;
   let inTable = false;
 
@@ -304,21 +305,25 @@ function markdownToHtml(markdown) {
   lines.forEach((rawLine, index) => {
     const line = rawLine.trimEnd();
 
-    if (line.startsWith("```")) {
+    const fence = rawLine.match(/^(\s*)```/);
+    if (fence) {
       if (inCode) {
         html += `<pre><code>${escapeHtml(code.join("\n"))}</code></pre>`;
         code = [];
+        codeIndent = "";
         inCode = false;
       } else {
         closeList();
         closeTable();
+        codeIndent = fence[1];
         inCode = true;
       }
       return;
     }
 
     if (inCode) {
-      code.push(rawLine);
+      const codeLine = codeIndent && rawLine.startsWith(codeIndent) ? rawLine.slice(codeIndent.length) : rawLine;
+      code.push(codeLine);
       return;
     }
 

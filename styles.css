@@ -330,10 +330,20 @@ button {
 
 .note-content pre {
   overflow-x: auto;
-  background: #10272a;
-  color: #eef8f5;
+  background: #f3f7f6;
+  color: #173136;
+  border: 1px solid #d5e1de;
   border-radius: 8px;
   padding: 14px;
+}
+
+.note-content pre code {
+  display: block;
+  background: transparent;
+  color: inherit;
+  border-radius: 0;
+  padding: 0;
+  white-space: pre-wrap;
 }
 
 .note-content table {
